@@ -17,13 +17,13 @@ Configuramos `g06-grafica` con **openSUSE** y entorno gráfico en VirtualBox (49
 
 Comandos: `hostnamectl`, `lsblk -f`, `df -h`, `cat /etc/fstab`, `which firefox chromium mousepad vim nano`, `date`
 
-![Captura 1.1 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-1.png)
+![Captura 1.1 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-1.PNG)
 
-![Captura 1.2 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-2.png)
+![Captura 1.2 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-2.PNG)
 
-![Captura 1.3 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-3.png)
+![Captura 1.3 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-3.PNG)
 
-![Captura 2 - Navegadores y editores en g06-grafica](./img/sprint-1/02-grafica-apps.png)
+![Captura 2 - Navegadores y editores en g06-grafica](./img/sprint-1/02-grafica-apps.PNG)
 
 ## 2. VM de consola (`g06-consola`)
 
@@ -36,9 +36,9 @@ Configuramos `g06-consola` con **Debian 13 Trixie (64-bit)** en modo consola (si
 
 Comandos: `lsblk -f`, `df -h`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`, `date`
 
-![Captura 3.1 - Particiones en g06-consola](./img/sprint-1/03-consola-particiones.png)
+![Captura 3.1 - Particiones en g06-consola](./img/sprint-1/03-consola-particiones.PNG)
 
-![Captura 3.2 - Herramientas en g06-consola](./img/sprint-1/03-consola-herramientas.png)
+![Captura 3.2 - Herramientas en g06-consola](./img/sprint-1/03-consola-herramientas.PNG)
 
 ## 3. Red
 
@@ -46,9 +46,9 @@ Cada VM tiene dos adaptadores: adaptador 1 en **NAT** (acceso a internet) y adap
 
 Comandos: `ip -br a`, `ping -c 4 192.168.56.102`, `ping -c 4 192.168.56.103`, `date`
 
-![Captura 4.1 - Direcciones IP y ping](./img/sprint-1/04red-ip-ping.png)
+![Captura 4.1 - Direcciones IP y ping](./img/sprint-1/04red-ip-ping.PNG)
 
-![Captura 4.2 - Ping desde consola](./img/sprint-1/04-red-ip-ping-consola.png)
+![Captura 4.2 - Ping desde consola](./img/sprint-1/04-red-ip-ping-consola.PNG)
 
 ## 4. SSH
 
@@ -56,15 +56,15 @@ Conectamos por SSH desde `g06-grafica` hacia `g06-consola` a través de su IP de
 
 Comando: `ssh anderson@192.168.56.102`
 
-![Captura 5 - Sesión SSH hacia g06-consola](./img/sprint-1/05ssh-sesion.png)
+![Captura 5 - Sesión SSH hacia g06-consola](./img/sprint-1/05ssh-sesion.PNG)
 
 ## 5. Instantáneas
 
 Con ambas VMs apagadas y la configuración lista, tomamos en VirtualBox la instantánea `instalacion-limpia` en cada máquina.
 
-![Captura 6.1 - Instantánea instalacion-limpia en g06-grafica](./img/sprint-1/06instantaneas.png)
+![Captura 6.1 - Instantánea instalacion-limpia en g06-grafica](./img/sprint-1/06instantaneas.PNG)
 
-![Captura 6.2 - Instantánea instalacion-limpia en g06-consola](./img/sprint-1/06-instantaneas-consola.png)
+![Captura 6.2 - Instantánea instalacion-limpia en g06-consola](./img/sprint-1/06-instantaneas-consola.PNG)
 
 ## Código del sprint
 
