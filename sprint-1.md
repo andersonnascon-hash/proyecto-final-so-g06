@@ -8,7 +8,7 @@
 
 ## 1. VM gráfica (`g06-grafica`)
 
-Configuramos `g06-grafica` con **openSUSE** y entorno gráfico, con particionado en `btrfs` (y subvolúmenes) más `swap`, e instalamos dos navegadores (Firefox y Chromium) y editores (Mousepad, Vim y Nano).
+Configuramos `g06-grafica` con **openSUSE** y entorno gráfico en VirtualBox (4917 MB de RAM base, 2 CPU, disco `g06-grafica.vdi` de 25,70 GB y controlador gráfico VMSVGA con 128 MB de video), particionada en `btrfs` (y subvolúmenes) más `swap`, e instalamos Firefox, Chromium, Mousepad, Vim y Nano.
 
 | Partición / Punto | Tipo | Motivo / Uso |
 |---|---|---|
@@ -27,11 +27,11 @@ Comandos: `hostnamectl`, `lsblk -f`, `df -h`, `cat /etc/fstab`, `which firefox c
 
 ## 2. VM de consola (`g06-consola`)
 
-Configuramos `g06-consola` con **Debian** en modo consola (sin entorno gráfico) y verificamos particiones, servidor SSH y las herramientas `make`, `rsync`, `curl`, `git` y `wget`.
+Configuramos `g06-consola` con **Debian 13 Trixie (64-bit)** en modo consola (sin entorno gráfico) en VirtualBox (2048 MB de RAM base, disco `g06-consola.vdi` de 25,70 GB y controlador gráfico VMSVGA con 128 MB de video), verificando particiones, servidor SSH y las herramientas `make`, `rsync`, `curl`, `git` y `wget`.
 
 | Partición / Punto | Tipo | Motivo / Uso |
 |---|---|---|
-| `/` | Sistema Debian | Sistema base en modo consola y paquetes del sistema |
+| `/` | Sistema Debian 13 | Sistema base en modo consola y paquetes del sistema |
 | `/home`, `/var` y/o `swap` | Según particionado | Datos de usuario, variables del sistema e intercambio |
 
 Comandos: `lsblk -f`, `df -h`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`, `date`
