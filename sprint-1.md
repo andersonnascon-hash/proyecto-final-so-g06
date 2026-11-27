@@ -1,23 +1,19 @@
 # Sprint 1 · Montaje (Grupo 6)
 
-> Informe técnico individual del Sprint 1 (**Anderson Nascon Ul**, Grupo 6) sobre la configuración de las máquinas virtuales `g06-grafica` y `g06-consola`, conectividad de red, acceso SSH, archivo `codigo_sprint1.txt` e instantáneas en VirtualBox.
+> Informe técnico individual del Sprint 1 (**Anderson Nascon Ul**, Grupo 6) sobre la configuración de `g06-grafica` y `g06-consola`, red, SSH, `codigo_sprint1.txt` e instantáneas en VirtualBox. [Volver al inicio](./)
 
 - **Qué se pide en este sprint (5 puntos):** VM gráfica (`g06-grafica`), VM de consola (`g06-consola`), red, SSH e instantáneas.
 - **Qué se entrega en el campus:** el enlace de este documento / repositorio en GitHub.
-- **Qué más:** el video de 3 minutos (al final), commits en el repositorio y el archivo `~/codigo_sprint1.txt` en el home del usuario principal (`anderson`) de las dos VMs.
+- **Qué más:** el video de 3 minutos (al final), commits en el repositorio y el archivo `~/codigo_sprint1.txt` en el home del usuario principal (`anderson`) de ambas VMs.
 
 ## 1. VM gráfica (`g06-grafica`)
 
-Se configuró la máquina virtual `g06-grafica` con **openSUSE** y entorno gráfico, estableciendo el nombre de host `g06-grafica` y particionado con sistema de archivos `btrfs` (con subvolúmenes como `/`, `/var`, `/home`, etc.) y partición `swap`.
+Configuramos `g06-grafica` con **openSUSE** y entorno gráfico, con particionado en `btrfs` (y subvolúmenes) más `swap`, e instalamos dos navegadores (Firefox y Chromium) y editores (Mousepad, Vim y Nano).
 
-| Partición / Punto de montaje | Sistema / Tipo | Notas de configuración |
+| Partición / Punto | Tipo | Motivo / Uso |
 |---|---|---|
-| `/` y subvolúmenes (`@`, `/@/home`, `/@/var`, etc.) | `btrfs` | Sistema base, subvolúmenes y archivos del usuario `anderson` |
-| `swap` | `swap` | Intercambio de memoria del sistema |
-
-Aplicaciones instaladas:
-- **Dos navegadores:** Firefox (`/usr/bin/firefox`) y Chromium (`/usr/bin/chromium`).
-- **Dos o más editores:** Mousepad (`/usr/bin/mousepad`), Vim (`/usr/bin/vim`) y Nano (`/usr/bin/nano`).
+| `/` y subvolúmenes | `btrfs` | Sistema base, snapshots/subvolúmenes y directorio de usuario |
+| `swap` | `swap` | Respaldo de memoria ante picos de consumo |
 
 Comandos: `hostnamectl`, `lsblk -f`, `df -h`, `cat /etc/fstab`, `which firefox chromium mousepad vim nano`, `date`
 
@@ -27,18 +23,16 @@ Comandos: `hostnamectl`, `lsblk -f`, `df -h`, `cat /etc/fstab`, `which firefox c
 
 ![Captura 1.3 - Particiones g06-grafica](./img/sprint-1/01-grafica-particiones-3.png)
 
-![Captura 2 - Aplicaciones en g06-grafica](./img/sprint-1/02-grafica-apps.png)
+![Captura 2 - Navegadores y editores en g06-grafica](./img/sprint-1/02-grafica-apps.png)
 
 ## 2. VM de consola (`g06-consola`)
 
-Se configuró la máquina virtual `g06-consola` con **Debian** en modo consola (sin entorno gráfico) y nombre de host `g06-consola`, verificando el particionado, el servidor SSH (`openssh-server`) y las herramientas requeridas.
+Configuramos `g06-consola` con **Debian** en modo consola (sin entorno gráfico) y verificamos particiones, servidor SSH y las herramientas `make`, `rsync`, `curl`, `git` y `wget`.
 
-| Partición / Punto de montaje | Sistema / Tipo | Notas de configuración |
+| Partición / Punto | Tipo | Motivo / Uso |
 |---|---|---|
-| `/` | Sistema de archivos de Debian | Sistema base de consola |
-| `/home` y `/var` (y/o `swap`) | Según particionado configurado | Datos de usuario, variables y memoria de intercambio |
-
-Herramientas verificadas: `make`, `rsync`, `curl`, `git` y `wget` (además de `openssh-server` activo).
+| `/` | Sistema Debian | Sistema base en modo consola y paquetes del sistema |
+| `/home`, `/var` y/o `swap` | Según particionado | Datos de usuario, variables del sistema e intercambio |
 
 Comandos: `lsblk -f`, `df -h`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`, `date`
 
@@ -48,13 +42,9 @@ Comandos: `lsblk -f`, `df -h`, `make --version`, `rsync --version`, `curl --vers
 
 ## 3. Red
 
-Cada VM cuenta con dos adaptadores de red en VirtualBox:
-- **Adaptador 1 (`enp0s3`):** NAT, para acceso a internet y repositorios/paquetes (ej. `10.0.2.15/24`).
-- **Adaptador 2 (`enp0s8`):** Red solo-anfitrión (`VirtualBox Host-Only Ethernet Adapter`), para comunicación directa entre las VMs en `192.168.56.0/24`:
-  - `g06-consola`: `192.168.56.102/24`
-  - `g06-grafica`: `192.168.56.103/24`
+Cada VM tiene dos adaptadores: adaptador 1 en **NAT** (acceso a internet) y adaptador 2 en **red solo-anfitrión** (`192.168.56.0/24`) para comunicación directa entre ellas (`192.168.56.103` en `g06-grafica` y `192.168.56.102` en `g06-consola`).
 
-Comandos: `ip -br a`, `ping -c 4 192.168.56.102` (desde `g06-grafica`), `ping -c 4 192.168.56.103` (desde `g06-consola`), `date`
+Comandos: `ip -br a`, `ping -c 4 192.168.56.102`, `ping -c 4 192.168.56.103`, `date`
 
 ![Captura 4.1 - Direcciones IP y ping](./img/sprint-1/04red-ip-ping.png)
 
@@ -62,23 +52,23 @@ Comandos: `ip -br a`, `ping -c 4 192.168.56.102` (desde `g06-grafica`), `ping -c
 
 ## 4. SSH
 
-Se verificó la conexión remota por SSH desde la terminal de `g06-grafica` hacia `g06-consola` utilizando su dirección de red solo-anfitrión (`192.168.56.102`).
+Conectamos por SSH desde `g06-grafica` hacia `g06-consola` a través de su IP de red solo-anfitrión (`192.168.56.102`) y comprobamos el host y la fecha.
 
-Comando: `ssh anderson@192.168.56.102` (seguido de `hostname`, `ip -br a` y `date`)
+Comando: `ssh anderson@192.168.56.102`
 
-![Captura 5 - Sesión SSH](./img/sprint-1/05ssh-sesion.png)
+![Captura 5 - Sesión SSH hacia g06-consola](./img/sprint-1/05ssh-sesion.png)
 
 ## 5. Instantáneas
 
-Con ambas máquinas virtuales apagadas (`sudo poweroff` / apagado limpio) y con toda la configuración del Sprint 1 aplicada, se creó en VirtualBox la instantánea denominada `instalacion-limpia` en cada VM.
+Con ambas VMs apagadas y la configuración lista, tomamos en VirtualBox la instantánea `instalacion-limpia` en cada máquina.
 
-![Captura 6.1 - Instantáneas g06-grafica](./img/sprint-1/06instantaneas.png)
+![Captura 6.1 - Instantánea instalacion-limpia en g06-grafica](./img/sprint-1/06instantaneas.png)
 
-![Captura 6.2 - Instantáneas g06-consola](./img/sprint-1/06-instantaneas-consola.png)
+![Captura 6.2 - Instantánea instalacion-limpia en g06-consola](./img/sprint-1/06-instantaneas-consola.png)
 
 ## Código del sprint
 
-Se creó el archivo `~/codigo_sprint1.txt` en el directorio personal (`~`) del usuario `anderson` tanto en `g06-grafica` como en `g06-consola`.
+Creamos `~/codigo_sprint1.txt` en el home de `anderson` en ambas VMs y verificamos su contenido con `date`.
 
 Comandos:
 ```bash
