@@ -1,4 +1,4 @@
-# Sprint 2 — Administración de Usuarios, Permisos, Firewall y SSH
+# Sprint 2 — Administración de Usuarios, Permisos, Firewall, SSH, Scripts, Procesos y Docker
 
 **Proyecto:** `proyecto-final-so-g06` — Sistemas Operativos 2026-2 (Grupo 06 - Univalle)  
 **Máquinas virtuales:**
@@ -86,3 +86,85 @@ Se generó el par de claves `ed25519` en `g06-grafica`, se habilitó el servicio
 
 ![Actualización por SSH](img/sprint-2/4.1_actualizacion_por_ssh.PNG)
 ![Conexión SSH sin clave](img/sprint-2/4.2_conexion_ssh_sin_clave.PNG)
+
+---
+
+## 5. Scripts Bash (consola y entorno gráfico)
+
+### 5.1 Script en consola (`respaldo_proyecto.sh` en `g06-consola`)
+
+Se implementó y probó `~/respaldo_proyecto.sh` en `g06-consola` verificando su ejecución exitosa con código de retorno `0` y su manejo de error con código distinto de cero (`salida: 2`) ante rutas inválidas.
+
+    date
+    ~/respaldo_proyecto.sh /tmp
+    echo "salida: $?"
+    date
+    ~/respaldo_proyecto.sh /no_existe
+    echo "salida: $?"
+    date
+
+![Script de respaldo en consola](img/sprint-2/5.1_script_consola_respaldo.PNG)
+
+### 5.2 Script gráfico con lanzador (`resumen_archivos.sh` en `g06-grafica`)
+
+En `g06-grafica` se habilitó y arrancó `sshd` (`sudo systemctl enable --now sshd`) y se ejecutó `resumen_archivos.sh` mediante su lanzador `.desktop`, mostrando los elementos del directorio personal y el total listado.
+
+    sudo systemctl enable --now sshd
+    date
+
+![Script gráfico y lanzador en openSUSE](img/sprint-2/5.2_script_grafico_lanzador.PNG)
+
+---
+
+## 6. Gestión y monitoreo de procesos
+
+En `g06-consola` se realizaron pruebas de inspección, prioridad, señales y lectura de `/proc` (`nice`, `pgrep`, `renice`, `pstree`, `/proc/meminfo`, `kill`, `pkill` y `top`), además de probar la suspensión de procesos con `SIGSTOP` y la generación de un proceso zombi mediante `zombi.py`.
+
+    date
+    nice -n 10 sleep 300 &
+    PID_SLEEP=$!
+    pgrep -a sleep
+    renice -n 15 -p $PID_SLEEP
+    pstree -p $$
+    head -n 5 /proc/meminfo
+    kill $PID_SLEEP
+    sleep 200 &
+    pkill -x sleep
+    date
+
+    top -b -n 1 | head -n 15
+    date
+
+    sleep 300 &
+    PID_STOP=$!
+    kill -STOP $PID_STOP
+    python3 ~/zombi.py &
+    PID_ZOMBI_PADRE=$!
+    sleep 1
+    ps -eo pid,ppid,stat,comm | grep -E "STAT|ps|python3|sleep|sshd"
+    kill -9 $PID_STOP $PID_ZOMBI_PADRE 2>/dev/null
+    date
+
+![Herramientas de procesos y lectura de /proc](img/sprint-2/6.1_procesos_comandos_proc.PNG)
+![Monitoreo con top](img/sprint-2/6.2_procesos_top.PNG)
+![Proceso detenido y zombi con zombi.py](img/sprint-2/6.3_procesos_zombi_y_ps.PNG)
+
+---
+
+## 7. Contenedores con Docker Engine
+
+Se instaló **Docker Engine** en `g06-consola` desde el repositorio oficial de Debian, se añadió el usuario al grupo `docker` (`sudo usermod -aG docker $USER`) y se verificó la ejecución de `docker run hello-world`, la ruta raíz (`Docker Root Dir: /var/lib/docker`) y el uso de disco con `df -h /var/lib/docker`.
+
+### Implicación de seguridad del grupo `docker`
+
+Pertenecer al grupo `docker` equivale a tener privilegios de `root` en el sistema anfitrión y **no** debe tratarse como una restricción de seguridad. El demonio de Docker se ejecuta como `root` y expone su socket Unix (`/var/run/docker.sock`) al grupo `docker`; por ello, cualquier usuario del grupo puede levantar un contenedor montando directorios críticos del anfitrión (como `/`) y modificar archivos del sistema con privilegios efectivos de `root`.
+
+    docker run hello-world
+    date
+
+    docker info | grep -i "Docker Root Dir"
+    df -h /var/lib/docker
+    date
+
+![Docker run hello-world](img/sprint-2/7.1_docker_version_hello_world.PNG)
+![Docker Root Dir y espacio en disco](img/sprint-2/7.2_docker_root_dir_df.PNG)
