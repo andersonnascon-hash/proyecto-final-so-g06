@@ -103,7 +103,7 @@ Se implementó y probó `~/respaldo_proyecto.sh` en `g06-consola` verificando su
     echo "salida: $?"
     date
 
-![Script de respaldo en consola](img/sprint-2/5.1_script_consola_respaldo.PNG)
+![Script de respaldo en consola](img/sprint-2/05.1_script_consola_respaldo.PNG)
 
 ### 5.2 Script gráfico con lanzador (`resumen_archivos.sh` en `g06-grafica`)
 
@@ -112,7 +112,7 @@ En `g06-grafica` se habilitó y arrancó `sshd` (`sudo systemctl enable --now ss
     sudo systemctl enable --now sshd
     date
 
-![Script gráfico y lanzador en openSUSE](img/sprint-2/5.2_script_grafico_lanzador.PNG)
+![Script gráfico y lanzador en openSUSE](img/sprint-2/05.2_script_grafico_lanzador.PNG)
 
 ---
 
@@ -145,9 +145,9 @@ En `g06-consola` se realizaron pruebas de inspección, prioridad, señales y lec
     kill -9 $PID_STOP $PID_ZOMBI_PADRE 2>/dev/null
     date
 
-![Herramientas de procesos y lectura de /proc](img/sprint-2/6.1_procesos_comandos_proc.PNG)
-![Monitoreo con top](img/sprint-2/6.2_procesos_top.PNG)
-![Proceso detenido y zombi con zombi.py](img/sprint-2/6.3_procesos_zombi_y_ps.PNG)
+![Herramientas de procesos y lectura de /proc](img/sprint-2/06.1_procesos_comandos_proc.PNG)
+![Monitoreo con top](img/sprint-2/06.2_procesos_top.PNG)
+![Proceso detenido y zombi con zombi.py](img/sprint-2/06.3_procesos_zombi_y_ps.PNG)
 
 ---
 
