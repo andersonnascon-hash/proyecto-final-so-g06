@@ -17,7 +17,7 @@ cat ~/codigo_sprint3.txt
 date
 ```
 
-![Verificación de ~/codigo_sprint3.txt](01-codigo-sprint3.png)
+![Verificación de ~/codigo_sprint3.txt](img/sprint-3/01-codigo-sprint3.png)
 
 **Explicación:** Se confirma la existencia y el contenido exacto de `~/codigo_sprint3.txt` en la máquina `g06-consola` con marca de tiempo verificable.
 
@@ -44,7 +44,7 @@ USER alumno
 WORKDIR /home/alumno
 ```
 
-![Creación del Dockerfile comentado y verificación de fecha](02-dockerfile-creado.png)
+![Creación del Dockerfile comentado y verificación de fecha](img/sprint-3/02-dockerfile-creado.png)
 
 **Construcción y verificación de la imagen:**
 
