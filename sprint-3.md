@@ -213,7 +213,7 @@ kubectl delete pod "$POD_NAME"
 kubectl get pods
 ```
 
-![Repositorio en Docker Hub con README actualizado](img/sprint-3/14-dockerhub-readme.jpg)
+![Repositorio en Docker Hub con README actualizado](img/sprint-3/14-dockerhub-readme.jpeg)
 
 **Explicación:** Cuando se elimina un pod gestionado por el `Deployment`, el controlador del `ReplicaSet` detecta que el número de pods activos es menor que el deseado (`replicas`) y crea automáticamente un nuevo pod de reemplazo para restaurar el estado declarado.
 
