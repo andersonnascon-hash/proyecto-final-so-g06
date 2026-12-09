@@ -17,8 +17,7 @@ cat ~/codigo_sprint3.txt
 date
 ```
 
-![Verificación de ~/codigo_sprint3.txt](img/sprint-3/01-codigo-sprint3.png)
-
+![Verificación de ~/codigo_sprint3.txt](img/sprint-3/01-codigo-sprint3.PNG)
 **Explicación:** Se confirma la existencia y el contenido exacto de `~/codigo_sprint3.txt` en la máquina `g06-consola` con marca de tiempo verificable.
 
 ---
@@ -44,7 +43,7 @@ USER alumno
 WORKDIR /home/alumno
 ```
 
-![Creación del Dockerfile comentado y verificación de fecha](img/sprint-3/02-dockerfile-creado.png)
+![Creación del Dockerfile comentado y verificación de fecha](img/sprint-3/02-dockerfile-creado.PNG)
 
 **Construcción y verificación de la imagen:**
 
@@ -54,7 +53,7 @@ docker build -t nascon2025/proyecto-so:v1 .
 docker images
 ```
 
-![Construcción de la imagen nascon2025/proyecto-so:v1 y listado de imágenes](03-docker-build-imagenes.png)
+![Construcción de la imagen nascon2025/proyecto-so:v1 y listado de imágenes](img/sprint-3/03-docker-build-imagenes.PNG)
 
 **Explicación:** `docker build` procesa las capas del `Dockerfile` y genera `nascon2025/proyecto-so:v1`; `docker images` comprueba que la imagen quede registrada localmente.
 
@@ -78,9 +77,9 @@ docker rm cont-prueba
 docker ps -a
 ```
 
-![Pruebas del ciclo de vida del contenedor y verificación de herramientas](12-docker-ciclo-vida-contenedor.png)
+![Inicio de sesión, push, rmi y pull desde Docker Hub](img/sprint-3/04-docker-login-push-pull.PNG)
 
-![Verificación de contenedores con docker ps -a y fecha](13-docker-ps-menos-a.png)
+![Listado de imágenes tras descargar desde Docker Hub](img/sprint-3/05-docker-images-post-pull.PNG)
 
 **Explicación de cada comando:**
 - `docker run`: crea e inicia un contenedor a partir de la imagen indicada (`-d` lo deja ejecutándose en segundo plano con `sleep infinity`).
@@ -106,11 +105,11 @@ docker pull nascon2025/proyecto-so:v1
 docker images
 ```
 
-![Inicio de sesión, push, rmi y pull desde Docker Hub](04-docker-login-push-pull.png)
+![Revisión de recursos del sistema y requisitos previos](img/sprint-3/06-recursos-y-requisitos.PNG)
 
-![Listado de imágenes tras descargar desde Docker Hub](05-docker-images-post-pull.png)
+![Instalación de Minikube y kubectl y verificación de versiones](img/sprint-3/07-instalar-minikube-kubectl.PNG)
 
-![Repositorio en Docker Hub con README actualizado](14-dockerhub-readme.jpg)
+![Arranque de Minikube y verificación del nodo Ready](img/sprint-3/08-minikube-start-nodos.PNG)
 
 **Explicación:** Con `docker push` la imagen queda disponible en el registro público de Docker Hub; al borrarla localmente (`docker rmi`) y volverla a bajar (`docker pull`) se verifica que el repositorio remoto entrega la imagen completa y funcional.
 
@@ -153,7 +152,7 @@ docker ps
 which minikube kubectl || true
 ```
 
-![Revisión de recursos del sistema y requisitos previos](06-recursos-y-requisitos.png)
+![Creación del Deployment proyecto-so y estado inicial del pod](img/sprint-3/09-k8s-deployment-creado.PNG)
 
 ```bash
 curl -LO [https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64](https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64)
@@ -169,7 +168,7 @@ kubectl version --client
 date
 ```
 
-![Instalación de Minikube y kubectl y verificación de versiones](07-instalar-minikube-kubectl.png)
+![Escalado del Deployment y verificación de pods](img/sprint-3/10-k8s-escalado-replicas.PNG)
 
 ```bash
 minikube start --driver=docker --memory=2048 --cpus=2
@@ -177,8 +176,7 @@ minikube status
 kubectl get nodes
 ```
 
-![Arranque de Minikube y verificación del nodo Ready](08-minikube-start-nodos.png)
-
+![Eliminación de un pod y recreación automática por parte de Kubernetes](img/sprint-3/11-k8s-recreacion-pod.PNG)
 ### Creación del Deployment, inspección dentro del pod, escalado y recreación
 
 ```bash
@@ -188,7 +186,7 @@ kubectl get deployments
 kubectl get pods -o wide
 ```
 
-![Creación del Deployment proyecto-so y estado inicial del pod](09-k8s-deployment-creado.png)
+![Pruebas del ciclo de vida del contenedor y verificación de herramientas](img/sprint-3/12-docker-ciclo-vida-contenedor.PNG)
 
 Para inspeccionar una herramienta y el usuario sin privilegios dentro de un pod activo se utiliza:
 
@@ -206,8 +204,7 @@ kubectl scale deployment proyecto-so --replicas=2
 kubectl get pods
 ```
 
-![Escalado del Deployment y verificación de pods](10-k8s-escalado-replicas.png)
-
+![Verificación de contenedores con docker ps -a y fecha](img/sprint-3/13-docker-ps-menos-a.PNG)
 ```bash
 date
 POD_NAME=$(kubectl get pods -o jsonpath='{.items[0].metadata.name}')
@@ -216,7 +213,7 @@ kubectl delete pod "$POD_NAME"
 kubectl get pods
 ```
 
-![Eliminación de un pod y recreación automática por parte de Kubernetes](11-k8s-recreacion-pod.png)
+![Repositorio en Docker Hub con README actualizado](img/sprint-3/14-dockerhub-readme.jpg)
 
 **Explicación:** Cuando se elimina un pod gestionado por el `Deployment`, el controlador del `ReplicaSet` detecta que el número de pods activos es menor que el deseado (`replicas`) y crea automáticamente un nuevo pod de reemplazo para restaurar el estado declarado.
 
